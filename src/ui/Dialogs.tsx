@@ -132,7 +132,7 @@ export function DialogProvider({ children }: { children: ReactNode }) {
         createPortal(
           <div
             key={toast.id}
-            className="animate-fade fixed inset-x-0 z-[60] mx-auto flex w-[calc(100%-2rem)] max-w-md items-center gap-3 rounded-2xl border border-line bg-surface-2 px-4 py-3 shadow-xl"
+            className="animate-fade fixed inset-x-0 z-[45] mx-auto flex w-[calc(100%-2rem)] max-w-md items-center gap-3 rounded-2xl border border-line bg-surface-2 px-4 py-3 shadow-xl"
             style={{ bottom: 'calc(env(safe-area-inset-bottom) + 5.5rem)' }}
             role="status"
           >

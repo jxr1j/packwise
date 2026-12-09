@@ -52,6 +52,11 @@ body {
   -webkit-text-size-adjust: 100%;
 }
 
+button,
+a {
+  touch-action: manipulation;
+}
+
 /* Eingabefelder: 16px gegen iOS-Zoom */
 input,
 select,

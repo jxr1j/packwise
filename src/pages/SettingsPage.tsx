@@ -1,4 +1,6 @@
 import { useLiveQuery } from 'dexie-react-hooks';
+import { useEffect } from 'react';
+import { useLocation } from 'react-router-dom';
 import { db } from '../db/db';
 import { uid } from '../db/ids';
 import {
@@ -36,6 +38,13 @@ export function SettingsPage() {
   }, []);
 
   const house = settings.houseChecklist;
+  const location = useLocation();
+  const scrollTo = (location.state as { scrollTo?: string } | null)?.scrollTo;
+  useEffect(() => {
+    if (!scrollTo) return;
+    const t = window.setTimeout(() => document.getElementById(scrollTo)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150);
+    return () => window.clearTimeout(t);
+  }, [scrollTo]);
 
   return (
     <div className="pb-28">

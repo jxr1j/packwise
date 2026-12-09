@@ -26,6 +26,9 @@ Kein Backend, kein Login, kein Teilen/Sync, keine Feiertage, kein ÖV, kein Foto
 - Währung: Land → ISO-4217 (statisch), Kurs CHF via Frankfurter (EZB); nicht unterstützt → nur Name.
 - Rückblick: "nicht gebraucht" → "aus Vorlage entfernen?", "gefehlt" → "zu Vorlage hinzufügen?".
 
+## Stand
+Alle Etappen umgesetzt (Foto-Import auf Wunsch gestrichen). Tests: `npm test` (Logik + IndexedDB-Integration).
+
 ## Etappen
 1. Grundgerüst, PWA, Deployment-Workflow, Vorlagen, Kategorien, Reise erstellen, Mengen, Abhaken
 2. Kurz vor Abfahrt, Haus-Checkliste, Rückreise-Check, Gepäckstücke-Ansicht

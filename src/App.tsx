@@ -1,17 +1,19 @@
-import { useEffect } from 'react';
+import { lazy, Suspense, useEffect } from 'react';
 import { Route, Routes, useLocation } from 'react-router-dom';
 import { useSettings } from './hooks/data';
-import { ArchivePage } from './pages/ArchivePage';
-import { NewTripPage } from './pages/NewTripPage';
-import { ReviewPage } from './pages/ReviewPage';
-import { SettingsPage } from './pages/SettingsPage';
-import { TemplatePage } from './pages/TemplatePage';
-import { TemplatesPage } from './pages/TemplatesPage';
 import { TripPage } from './pages/TripPage';
 import { TripsPage } from './pages/TripsPage';
 import { BottomNav } from './ui/BottomNav';
 import { UpdatePrompt } from './ui/UpdatePrompt';
 import { applyTheme } from './ui/theme';
+
+// Seltener genutzte Seiten erst bei Bedarf laden (werden für offline trotzdem vorab gecacht)
+const NewTripPage = lazy(() => import('./pages/NewTripPage').then((m) => ({ default: m.NewTripPage })));
+const ReviewPage = lazy(() => import('./pages/ReviewPage').then((m) => ({ default: m.ReviewPage })));
+const ArchivePage = lazy(() => import('./pages/ArchivePage').then((m) => ({ default: m.ArchivePage })));
+const TemplatesPage = lazy(() => import('./pages/TemplatesPage').then((m) => ({ default: m.TemplatesPage })));
+const TemplatePage = lazy(() => import('./pages/TemplatePage').then((m) => ({ default: m.TemplatePage })));
+const SettingsPage = lazy(() => import('./pages/SettingsPage').then((m) => ({ default: m.SettingsPage })));
 
 const NAV_PATHS = ['/', '/templates', '/archive', '/settings'];
 
@@ -30,10 +32,21 @@ export default function App() {
     window.scrollTo(0, 0);
   }, [pathname]);
 
+  // Startseite und Reise sind sofort da; die übrigen Seiten im Hintergrund vorladen
+  useEffect(() => {
+    const t = window.setTimeout(() => {
+      import('./pages/NewTripPage');
+      import('./pages/TemplatesPage');
+      import('./pages/SettingsPage');
+    }, 1500);
+    return () => window.clearTimeout(t);
+  }, []);
+
   const showNav = NAV_PATHS.includes(pathname);
 
   return (
     <div className="mx-auto min-h-dvh max-w-xl">
+      <Suspense fallback={null}>
       <Routes>
         <Route path="/" element={<TripsPage />} />
         <Route path="/new" element={<NewTripPage />} />
@@ -45,6 +58,7 @@ export default function App() {
         <Route path="/settings" element={<SettingsPage />} />
         <Route path="*" element={<TripsPage />} />
       </Routes>
+      </Suspense>
       {showNav && <BottomNav />}
       <UpdatePrompt />
     </div>
