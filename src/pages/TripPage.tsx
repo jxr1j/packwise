@@ -23,6 +23,7 @@ import { archiveTrip, deleteTrip, resetHouseChecks, resetPacked, saveTripAsTempl
 import type { TripItem } from '../db/types';
 import { useCategories, useLuggage } from '../hooks/data';
 import { useLocalStorage } from '../hooks/useLocalStorage';
+import { useRate, useWeather } from '../hooks/useSync';
 import { diffDays, formatNightsDays, formatRange, todayISO, tripLength } from '../logic/dates';
 import { flagEmoji } from '../logic/flag';
 import type { GroupMode } from '../logic/grouping';
@@ -65,6 +66,9 @@ export function TripPage() {
   const [sheet, setSheet] = useState<ItemSheetState>({ open: false });
   const [editTrip, setEditTrip] = useState(false);
   const [addTemplates, setAddTemplates] = useState(false);
+  // Online-Daten beim Öffnen der Reise laden/aktualisieren (danach offline verfügbar)
+  const weather = useWeather(trip);
+  const rate = useRate(trip?.destination?.countryCode);
 
   if (trip === null) {
     return (
@@ -208,7 +212,7 @@ export function TripPage() {
           onHideDone={setHideDone}
           onEdit={openEdit}
           onGoDeparture={() => setTab('departure')}
-          suggestions={!archived && <TripSuggestions trip={trip} items={items} categories={categories} compact />}
+          suggestions={!archived && <TripSuggestions trip={trip} items={items} categories={categories} weatherDays={weather.entry?.data.days} limit={3} />}
         />
       )}
       {tab === 'departure' && <DepartureTab trip={trip} items={items} onEdit={openEdit} onAdd={() => openAdd({ lastMinute: true })} />}
@@ -224,7 +228,7 @@ export function TripPage() {
           onHideDone={setReturnHideDone}
         />
       )}
-      {tab === 'info' && <InfoTab trip={trip} items={items} categories={categories} onEditTrip={() => setEditTrip(true)} />}
+      {tab === 'info' && <InfoTab trip={trip} items={items} categories={categories} weather={weather} rate={rate} onEditTrip={() => setEditTrip(true)} />}
 
       {tab === 'pack' && <Fab compact label="Gegenstand hinzufügen" icon={<Plus size={26} />} onClick={() => openAdd()} />}
 
