@@ -1,0 +1,120 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-bg: #0b1020;
+  --color-surface: #131a2e;
+  --color-surface-2: #1b2340;
+  --color-line: #273154;
+  --color-fg: #e8ecf6;
+  --color-muted: #8e9aba;
+  --color-accent: #34d399;
+  --color-accent-strong: #10b981;
+  --color-on-accent: #03140d;
+  --color-warn: #fbbf24;
+  --color-warn-soft: #3b2c08;
+  --color-danger: #f87171;
+  --color-info: #60a5fa;
+  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+}
+
+html.light {
+  --color-bg: #f3f5fa;
+  --color-surface: #ffffff;
+  --color-surface-2: #e9edf5;
+  --color-line: #d5dbe8;
+  --color-fg: #111827;
+  --color-muted: #5b6785;
+  --color-accent: #059669;
+  --color-accent-strong: #047857;
+  --color-on-accent: #ffffff;
+  --color-warn: #b45309;
+  --color-warn-soft: #fef3c7;
+  --color-danger: #dc2626;
+  --color-info: #2563eb;
+  color-scheme: light;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Eingabefelder: 16px gegen iOS-Zoom */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+input[type='date']::-webkit-calendar-picker-indicator {
+  filter: invert(0.7);
+}
+
+html.light input[type='date']::-webkit-calendar-picker-indicator {
+  filter: none;
+}
+
+@utility pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+@utility pb-safe-bar {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 0.75rem);
+}
+
+@utility pb-safe {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@keyframes sheet-up {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.animate-sheet {
+  animation: sheet-up 180ms ease-out;
+}
+
+.animate-fade {
+  animation: fade-in 150ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-sheet,
+  .animate-fade {
+    animation: none;
+  }
+}
