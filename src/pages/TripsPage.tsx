@@ -42,15 +42,18 @@ export function TripsPage() {
             <SectionTitle>Rückblick fällig</SectionTitle>
             <div className="space-y-3">
               {reviewDue.map((d) => (
-                <Link key={d.trip.id} to={`/trip/${d.trip.id}/review`} className="block">
-                  <Card className="flex items-center gap-3 border-info/40 bg-info/10 p-4">
+                <Card key={d.trip.id} className="flex items-stretch overflow-hidden border-info/40 bg-info/10">
+                  <Link to={`/trip/${d.trip.id}/review`} className="flex min-w-0 flex-1 items-center gap-3 p-4 active:bg-info/15">
                     <Sparkles className="shrink-0 text-info" size={24} />
                     <div className="min-w-0 flex-1">
                       <div className="truncate font-semibold">{d.trip.name}</div>
                       <div className="text-sm text-muted">Was hast du nicht gebraucht? Was hat gefehlt?</div>
                     </div>
-                  </Card>
-                </Link>
+                  </Link>
+                  <Link to={`/trip/${d.trip.id}`} className="flex w-16 shrink-0 items-center justify-center border-l border-info/30 text-xs font-semibold text-info active:bg-info/15">
+                    Liste
+                  </Link>
+                </Card>
               ))}
             </div>
           </>
